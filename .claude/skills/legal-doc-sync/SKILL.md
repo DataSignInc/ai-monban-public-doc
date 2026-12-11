@@ -15,7 +15,12 @@ argument-hint: "<Googleドキュメントの共有URL> [反映先: privacy-polic
 
 ## 前提知識（リポジトリ概要）
 
-- ビルド・デプロイの仕組みは無く、2つのMarkdownファイルのみ
+- 法務文書はルートの `privacy-policy.md` と `terms-of-service.md` の2つ。ビルドは無く、
+  ホームページの `/privacy-policy/` と `/tos/` が `raw.githubusercontent.com` 経由で
+  **main ブランチ**の内容を読み込んで表示する（main にマージした時点で公開される）
+- 2026-12 からホームページ本体（`website/`）と生成スクリプト（`scripts/`）もこのリポジトリにある
+  （RDT-1906）。このスキルでは触らない。`develop` → `main` のリリース PR には
+  ホームページの変更も同乗するため、法務文書は公開してよい状態になってから `develop` に入れる
 - `develop`/`main` の両ブランチにPR必須のルールセットが設定済み（2026-08-21〜）。
   直接pushはできないため、必ず作業ブランチ→PRの手順を踏む
 - CIワークフロー（2026-08-21追加）:
@@ -30,7 +35,7 @@ argument-hint: "<Googleドキュメントの共有URL> [反映先: privacy-polic
     は既知の404で、これはリンク先サイト側の問題であり本リポジトリの変更では直せない。
     **required status checkには設定していない**ため、この既知の失敗がPRのマージを
     ブロックすることはない
-  - `semgrep.yml`: 秘密情報の誤コミット検出（`p/secrets`のみ。コードが無いため
+  - `semgrep.yml`: 秘密情報の誤コミット検出（`p/secrets`のみ。サーバー側のコードが無いため
     Python/OWASP系configは使用していない）
 
 ## いつ使うか

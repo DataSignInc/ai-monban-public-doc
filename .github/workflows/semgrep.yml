@@ -19,8 +19,8 @@ jobs:
       image: semgrep/semgrep:latest
 
     env:
-      # このリポジトリはドキュメントのみのため、誤って秘密情報が
-      # コミットされていないかのチェックに限定する
+      # このリポジトリは法務文書と静的なホームページ（サーバー側のコードなし）のため、
+      # 誤って秘密情報がコミットされていないかのチェックに限定する
       SEMGREP_CONFIGS: --config p/secrets
 
     steps:
