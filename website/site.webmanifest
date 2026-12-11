@@ -1,0 +1,12 @@
+{
+  "name": "AI MONBAN",
+  "short_name": "AI MONBAN",
+  "description": "Trusted Gateway for Enterprise AI",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#5b6af8",
+  "background_color": "#0e0f1a",
+  "display": "standalone"
+}
