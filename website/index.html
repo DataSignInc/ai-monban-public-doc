@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KPQ28KVG');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="origin-trial" content="Aja4OQqKDczWhjxEAaFEXi3X0hrPJQ/TG0+BWvItvxXQ2u7NZZ8BOgC44OczPex5wLar43E9n/8M6IoQLMjWfAYAAABgeyJvcmlnaW4iOiJodHRwczovL2FpLW1vbmJhbi5jb206NDQzIiwiZmVhdHVyZSI6IldlYk1DUCIsImV4cGlyeSI6MTgwNjM2NDgwMCwiaXNTdWJkb21haW4iOnRydWV9" />
+  <title>AIゲートウェイ「AI MONBAN」｜AIガバナンスとマルチLLM活用をひとつに</title>
+  <meta name="description" content="AI MONBANは、社員とAI、AIと業務システムのあいだに立つAIゲートウェイです。ChatGPT・Claude・Gemini・Kimi K3などのAIをひとつの窓口から使え、使えるAIやつなぐ先の管理、利用の記録といったAIガバナンスを1か所で効かせられます。" />
+  <link rel="canonical" href="https://ai-monban.com/" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AI MONBAN" />
+  <meta property="og:title" content="AIゲートウェイ「AI MONBAN」｜AIガバナンスとマルチLLM活用をひとつに" />
+  <meta property="og:description" content="増え続けるAIも、渡す情報も、ひとつの門に。AIの統制と活用をひとつにする、AIゲートウェイ「AI MONBAN」。" />
+  <meta property="og:url" content="https://ai-monban.com/" />
+  <meta property="og:image" content="https://ai-monban.com/images/ogp.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AI MONBAN - 増え続けるAIも、渡す情報も、ひとつの門に。" />
+  <meta property="og:locale" content="ja_JP" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AIゲートウェイ「AI MONBAN」｜AIガバナンスとマルチLLM活用をひとつに" />
+  <meta name="twitter:description" content="増え続けるAIも、渡す情報も、ひとつの門に。AIの統制と活用をひとつにする、AIゲートウェイ「AI MONBAN」。" />
+  <meta name="twitter:image" content="https://ai-monban.com/images/ogp.png" />
+  <!-- JSON-LD (Organization + WebSite + WebApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://ai-monban.com/#organization",
+        "name": "株式会社DataSign （DataSign Inc.）",
+        "url": "https://ai-monban.com/",
+        "description": "AIガバナンス基盤『AI MONBAN』をはじめ、同意管理プラットフォーム『webtru』、パーソナルデータ保護アプリ『Bunsin』など、AIとデータの主権を支えるプロダクトを開発・提供。個人・企業・組織・国家、すべての主体が自らの意思で安心してAIとデータを活用できる社会の実現を目指しています。",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ai-monban.com/images/ai-monban-logo.png"
+        },
+        "sameAs": [
+          "https://x.com/DataSignInc"
+        ],
+        "founder": {
+          "@type": "Person",
+          "name": "太田祐一"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://ai-monban.com/#website",
+        "name": "AI MONBAN",
+        "url": "https://ai-monban.com/",
+        "inLanguage": "ja",
+        "publisher": { "@id": "https://ai-monban.com/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://ai-monban.com/#webapplication",
+        "name": "AI MONBAN",
+        "alternateName": "エーアイモンバン",
+        "url": "https://ai-monban.com/",
+        "description": "AI MONBANは、「AI MONBAN Chat」と「AI MONBAN Gateway」からなるAIゲートウェイです。AIの出入りが1か所に集まるため、使えるAIや、AIがつなぐ業務システムの管理、利用の記録といったAIガバナンスを、まとめて効かせることが可能です。機密情報も、AIに渡る前に取り除けます（データマスキングはオプションです）。さらに、最新のAIモデルを複数利用でき、AIの利用枠（トークン）やデータ流量も、社内で共有できます。AIの活用を、より安全に、より効率的に推進できる環境が整います。",
+        "inLanguage": "ja",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "featureList": [
+          "利用するAI・接続先の指定：利用できるAIとモデル、つなぐ先の業務システムを管理者が指定。権限はツール単位で設定可能",
+          "機密情報のマスキング：プロンプトに書いた情報と業務システムから取得した情報を、AIに渡る前に検出して取り除く。氏名・メールアドレスなどの個人情報や、APIキー・パスワードなどの認証情報に対応（データマスキングはオプション）",
+          "共通の監査ログ：AIに送ったプロンプト、AIが業務システムのデータを取りに行った履歴、設定変更の履歴を、AIの種類を問わず同じ形式で記録",
+          "利用量・コストの可視化：AI別・部門別の利用量とコストを1つの画面で確認。月末の着地予測も表示",
+          "AIの利用枠の全社共有：プランに含まれるAIの利用枠（トークン）やデータ流量を全社で共有。部門ごとの上限は管理者が設定",
+          "AIモデルの切り替え：1つの画面で、使うAIとモデルを選んで利用。管理者が許可した範囲の中で社員が選択",
+          "業務システムとの連携：Gmail、Slack、Teams、Googleカレンダー、Googleドキュメント、Notion、Googleスプレッドシート、Confluence、Box、Miro、Salesforce、HubSpot、GA4、freee会計、マネーフォワード、GitHub、Jira、Wrikeなどと接続"
+        ],
+        "provider": { "@id": "https://ai-monban.com/#organization" },
+        "countriesSupported": "JP",
+        "audience": {
+          "@type": "BusinessAudience",
+          "audienceType": "Enterprise",
+          "name": "企業の情報システム部門・情報セキュリティ部門・DX推進部門のご担当者様"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://ai-monban.com/#webpage",
+        "url": "https://ai-monban.com/",
+        "name": "AIゲートウェイ「AI MONBAN」｜AIガバナンスとマルチLLM活用をひとつに",
+        "description": "AI MONBANは、社員とAI、AIと業務システムのあいだに立つAIゲートウェイです。ChatGPT・Claude・Gemini・Kimi K3などのAIをひとつの窓口から使え、使えるAIやつなぐ先の管理、利用の記録といったAIガバナンスを1か所で効かせられます。",
+        "inLanguage": "ja",
+        "isPartOf": { "@id": "https://ai-monban.com/#website" },
+        "mainEntity": { "@id": "https://ai-monban.com/#webapplication" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://ai-monban.com/#faq",
+        "inLanguage": "ja",
+        "isPartOf": { "@id": "https://ai-monban.com/#webpage" },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "「複数のAIをひとつの窓口に」とは、具体的にどういうことですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "企業のAI利用には、大きく2つの経路があります。社員がチャットでAIを使う経路と、AIエージェントが業務システムのデータに触る経路です。従来はそれぞれ別のツール・別の契約・別のログで運用されてきました。AI MONBANはこの2つの経路をひとつのゲートウェイに通し、どのAIを使っても同じマスキング・監査ログ・権限・コスト管理が適用される状態をつくります。AI MONBANの詳しい資料はこちらから。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "既存のChatGPT Enterprise等と何が違いますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ChatGPT EnterpriseはOpenAI製品の中だけで完結する管理機能です。AI MONBANは特定のAIに依存しない共通の窓口なので、ChatGPT・Claude・Geminiを併用しても、社内ルールとログは一本のままです。モデルを追加しても乗り換えても、統制の仕組みを作り直す必要がありません。AI MONBANの詳しい資料はこちらから。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "OpenRouter等のLLMゲートウェイとは何が違いますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "モデルの選択肢とコスト最適化という点では狙いが重なりますが、対象が違います。汎用ゲートウェイは開発者個人向けで、送信内容のマスキングも部門単位の権限管理もありません。AI MONBANは企業向けに、送信前マスキング・全リクエストの監査ログ・ロール／部門予算・データ主権（国内事業者・ISMS認証）を前提に設計しています。掲載するモデルも審査済みのものに限定します。AI MONBANの詳しい資料はこちらから。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "シャドーAI対策になりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "シャドーAI対策では、禁止することよりも、会社として安全に使えるAI環境を用意することが重要です。AI MONBANは、管理者が使ってよいAIと渡してよい情報を決められる一方で、社員は複数のAIを普段どおりの操作感で使えます。個人アカウントに頼る理由をなくしていく考え方です。AI MONBANの詳しい資料はこちらから。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "チャット機能は既存のChatGPT/Claudeと同じように使えますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。見た目・操作感はChatGPTに近いチャット画面を提供します。裏側のモデルはChatGPT・Claude・Gemini等から管理者が選択・割り当て可能です。違いは入力内容が自動マスキングされてからAIへ送信される点と、すべての会話ログが監査証跡として保存される点です。各画面のイメージは、資料よりご確認いただけます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "データマスキングはどのように機能しますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "プロンプト（ユーザー入力）とMCPレスポンス（外部データ）の両方に対して、個人情報（氏名・電話番号・メールアドレス・住所等）を検出し自動でマスキングしてからAIへ送信します。どのAIを経由する場合も同じルールが適用されます。マスキングルールはカスタマイズ可能で、業界固有の機密情報パターンにも対応します（詳細はお問い合わせください）。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "AIごとの利用量やコストは把握できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。AI別・部門別・ユーザー別の利用量とコストを、一つの画面で確認できます。プランに含まれるAIの利用枠（トークン）は全社で共有でき、部門などのグループごとに上限を設定できます。上限に近づくと警告し、達すると新規リクエストを停止します。実際の画面を見ながらご案内することも可能です。デモをご希望の方はお気軽にお問い合わせください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "MCPに対応していないSaaSや社内システムも接続できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AI MONBANは、MCPサーバーを通じて業務システムと接続します。現在は、Salesforce・Gmail・Slack・GitHub・freee会計・マネーフォワードなどに対応しています。MCPに対応していないSaaSや社内システムについては、個別の接続要件をお伺いしますので、お気軽にお問い合わせください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "データはどこに保存されますか？セキュリティは？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AI MONBANはプロキシ・ゲートウェイ層として動作します。データの保存ポリシーはご要件に応じて設定可能です。エンタープライズプランではオンプレミス・プライベートクラウドへの展開もご相談いただけます。認証・認可基盤には、エンタープライズ用途で実績のあるアイデンティティ管理スタックを採用しています。提供元のDataSignはISMS（ISO/IEC 27001）認証を取得しており、情報セキュリティマネジメント体制のもとで運用しています。セキュリティ要件についての詳細は、お気軽にお問い合わせください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "トライアルは可能ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AI MONBANは、導入をご検討中の企業様向けにトライアルを実施しております。トライアルにご参加いただくと、製品開発へのフィードバック参加・優待価格でのご利用が可能です。お問い合わせフォームより「トライアル希望」とご記入ください。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#5b6af8" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KPQ28KVG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- ========== HEADER ========== -->
+<header class="header" id="header">
+  <div class="header__inner">
+    <a href="#" class="header__logo">
+      <img src="/images/ai-monban-logo.png" alt="AI MONBAN" class="logo-img" />
+    </a>
+    <nav class="header__nav" id="nav">
+      <a href="#about">AI MONBANとは</a>
+      <a href="#features">特長</a>
+      <a href="#capabilities">機能</a>
+      <a href="#usecases">活用シーン</a>
+      <a href="#pricing">料金プラン</a>
+      <a href="#faq">FAQ</a>
+      <a href="/column/">コラム</a>
+      <a href="https://app.ai-monban.com/login" class="header__nav-login" target="_blank" rel="noopener" aria-label="ログイン"><span class="header__nav-login-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" y1="12" x2="3" y2="12" /></svg></span><span class="header__nav-login-text">ログイン</span></a>
+    </nav>
+    <a href="#contact" class="btn btn--primary btn--sm"><span class="btn__optional-text">無料で</span>相談する</a>
+    <a href="/download/" class="btn btn--ghost btn--ghost-primary btn--sm" style="margin-left:8px;">資料請求</a>
+    <button class="hamburger" id="hamburger" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <h1 class="hero__title">
+        <span class="hero__title-line">増え続けるAIも、渡す情報も、</span><br />
+        <span class="hero__title-line hero__title-line--accent">ひとつの門に。</span>
+      </h1>
+      <p class="hero__cat">AIの統制と活用をひとつにする、AIゲートウェイ「AI MONBAN」</p>
+      <ul class="hero__checklist">
+        <li>ChatGPT・Claude・Gemini・Kimi K3 などマルチLLM対応</li>
+        <li>Salesforce・Gmail・Slack など主要SaaSと接続</li>
+        <li>ISMS（ISO/IEC 27001）認証取得済み</li>
+      </ul>
+      <div class="hero__cta">
+        <div class="hero__cta-item">
+          <span class="hero__cta-micro">トライアル受付中</span>
+          <a href="#contact" class="btn btn--primary btn--lg">無料で相談する</a>
+        </div>
+        <div class="hero__cta-item">
+          <span class="hero__cta-micro">3分でわかる</span>
+          <a href="/download/" class="btn btn--ghost btn--ghost-primary btn--lg">サービス資料請求</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__media">
+      <img src="/images/hero/hero_dashboard.png" width="1246" height="758" alt="AI MONBANの管理画面（ダッシュボード）。接続数・利用ユーザー数・データ流量・コストの状況と、最近のアクティビティが一覧で確認できる" />
+    </div>
+  </div>
+  <div class="hero__bg">
+    <div class="hero__grid"></div>
+    <div class="hero__glow hero__glow--1"></div>
+    <div class="hero__glow hero__glow--2"></div>
+  </div>
+</section>
+
+<!-- ========== NEWS ========== -->
+<section class="news section" id="news">
+  <div class="container">
+    <div class="news__head">
+      <div>
+        <h2 class="news__title">ニュース</h2>
+      </div>
+    </div>
+    <ul class="news__list" id="indexNewsList">
+      <!-- NEWS_LIST_START -->
+      <li class="news__item">
+        <time class="news__date" datetime="2026-07-28">2026.07.28</time>
+        <span class="news__badge">お知らせ</span>
+        <a href="/news/20260825_bicpdata/" class="news__link">【共催セミナー】ガバナンスこそAIエージェント活用の要～自律型時代のリスクと実践的なガバナンスを考える</a>
+      </li>
+      <li class="news__item">
+        <time class="news__date" datetime="2026-06-09">2026.06.09</time>
+        <span class="news__badge">お知らせ</span>
+        <a href="/news/20260626_tmips/" class="news__link">【共催セミナー】AIガバナンス「なぜ・何を・どう備えるか」を解説</a>
+      </li>
+      <li class="news__item">
+        <time class="news__date" datetime="2026-06-09">2026.06.09</time>
+        <span class="news__badge">プレスリリース</span>
+        <a href="/news/ai-monban-release/" class="news__link">『AI MONBAN』6月9日から提供開始</a>
+      </li>
+      <!-- NEWS_LIST_END -->
+    </ul>
+    <p class="news__load-error" id="indexNewsError" hidden>ニュースを読み込めませんでした</p>
+    <a href="/news/" class="news__more-link">ニュース一覧を見る　›</a>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section class="about section section--gray" id="about">
+  <div class="container">
+    <h2 class="section__title">AI MONBANとは</h2>
+    <p class="section__desc">AI MONBANは、「AI MONBAN Chat」と「AI MONBAN Gateway」からなるAIゲートウェイです。<br class="about__break" />AIの出入りが1か所に集まるため、使えるAIや、AIがつなぐ業務システムの管理、<br class="about__break" />利用の記録といった<strong class="about__highlight">AIガバナンスを、まとめて効かせる</strong>ことが可能です。機密情報も、AIに渡る前に取り除けます。<br class="about__break" />さらに、<strong class="about__highlight">最新のAIモデルを複数利用</strong>でき、<strong class="about__highlight">AIの利用枠（トークン）やデータ流量も、社内で共有</strong>できます。<br class="about__break" />AIの活用を、より安全に、より効率的に推進できる環境が整います。</p>
+    <div class="about__diagram">
+      <picture>
+        <source media="(max-width: 1023px)" srcset="/images/about/about_flow_sp.svg" width="480" height="770" />
+        <img src="/images/about/about_flow_pc.svg" width="1112" height="234" loading="lazy" alt="AI MONBANの仕組み。社員はAI MONBAN Chatを通じてAI（ChatGPT・Claude・Gemini・Kimi K3など）を使い、AIはAI MONBAN Gateway（MCP連携）を通じて業務システム（Salesforce・Gmail・Slack・freee会計など）のデータを、許可された範囲で取得する。Chatでは認証・ロール識別、使えるモデルの制限、プロンプトと応答のマスキング、会話ログの記録を、Gatewayではツール単位の権限チェック、取得データのマスキング、アクセスログの記録を行う。データマスキングはオプション。" />
+      </picture>
+    </div>
+    <p class="about__note">※データマスキングはオプションです。</p>
+  </div>
+</section>
+
+<!-- ========== ISSUES ========== -->
+<section class="issues section">
+  <div class="container">
+    <h2 class="section__title">AI活用を推進する上で、<br class="pc-br" />こんなお困りごとはありませんか？</h2>
+    <div class="issues__grid">
+      <div class="issues__card">
+        <div class="issues__illustration">
+          <img src="/images/issues/issues_01.png" width="614" height="420" loading="lazy" alt="パソコンで作業する担当者のそばで、AIがID・パスワードの入力欄を表示している。気づかないうちに、個人情報や機密情報がAIに渡っているイメージ" />
+        </div>
+        <div class="issues__label">情シス・セキュリティ部門</div>
+        <p class="issues__text">個人情報や機密情報が、気づかないうちにAIに渡っている</p>
+      </div>
+      <div class="issues__card">
+        <div class="issues__illustration">
+          <img src="/images/issues/issues_02.png" width="614" height="420" loading="lazy" alt="AIの下に、？マークを浮かべた3人の担当者が並んでいる。誰がどのAIに何を渡したのか、会社として把握できていないイメージ" />
+        </div>
+        <div class="issues__label">法務・監査部門</div>
+        <p class="issues__text">誰がどのAIに何を渡したのか、会社として把握できていない</p>
+      </div>
+      <div class="issues__card">
+        <div class="issues__illustration">
+          <img src="/images/issues/issues_03.png" width="614" height="420" loading="lazy" alt="パソコンの画面を前に困っている担当者。画面には？マークが表示され、AIのコストや利用量が見えず調整できないイメージ" />
+        </div>
+        <div class="issues__label">情シス・経営企画部門</div>
+        <p class="issues__text">AIのコストが見えづらく、利用量を調整できない</p>
+      </div>
+    </div>
+    <div class="issues__closing">
+      <p>AI MONBANは、<span class="issues__closing-highlight">AIの窓口をひとつにする</span>ことで、これらの課題に同時に手を打ちます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FEATURES ========== -->
+<section class="features section" id="features">
+  <div class="container">
+    <h2 class="section__title">AI MONBANの特長</h2>
+    <p class="section__desc">AIの窓口をひとつにまとめることで、AIを安全に、効率よく、日々の業務システムとつないで使えます。</p>
+
+    <!-- 01 -->
+    <div class="features__block">
+      <div class="features__intro">
+        <div class="features__intro-text">
+          <h3 class="features__intro-title"><span class="features__num">01</span><span class="features__intro-heading">AIを、<span class="features__intro-accent">安全に使える</span></span></h3>
+          <p class="features__intro-desc">使ってよいAIとつなぐ先を管理者が決め、機密情報はAIに渡る前に取り除けます。誰がどのAIに何を渡したかも記録に残るので、情シスや法務が説明できる状態を保てます。</p>
+        </div>
+      </div>
+      <div class="features__cards">
+        <div class="features__card">
+          <h4 class="features__card-title">使えるAIも、つなぐ先も、<br class="pc-br" />管理者が指定</h4>
+          <div class="features__card-figure">
+            <img src="/images/features/feature_01-1.svg" width="281" height="150" loading="lazy" alt="ChatGPTとClaudeは許可され、未審査のAIとMCPサーバーは許可されない。管理者が指定したAIとMCPサーバーだけが使える" />
+          </div>
+          <div class="features__card-content">
+            <p class="features__card-body">利用できるAIとモデル、つなぐ先の業務システムを管理者が指定します。権限はツール単位で、参照だけを許可することもできます。素性の確かなものだけで、AI活用の土台を作れます。</p>
+          </div>
+        </div>
+        <div class="features__card">
+          <h4 class="features__card-title">入口と出口の両方で、<br class="pc-br" />機密情報をマスキング&nbsp;<span class="asterisk-note">※</span></h4>
+          <div class="features__card-figure">
+            <img src="/images/features/feature_01-2.svg" width="281" height="150" loading="lazy" alt="氏名や電話番号などの機密情報が、AIに渡る前に［氏名］［電話番号］のラベルに置き換えられる" />
+          </div>
+          <div class="features__card-content">
+            <p class="features__card-body">プロンプトに書いた情報も、業務システムから取得した情報も、AIに渡る前に検出して取り除けます。氏名・メールアドレスなどの個人情報や、APIキー・パスワードなどの認証情報に対応しています。</p>
+            <p class="features__card-note">※データマスキングはオプションです。</p>
+          </div>
+        </div>
+        <div class="features__card">
+          <h4 class="features__card-title">AIをまたいだ利用を、<br class="pc-br" />共通の監査ログで記録</h4>
+          <div class="features__card-figure">
+            <img src="/images/features/feature_01-3.svg" width="281" height="150" loading="lazy" alt="ChatGPT・Claude・Geminiへのプロンプト送信の履歴が、共通の監査ログに時系列で記録される" />
+          </div>
+          <div class="features__card-content">
+            <p class="features__card-body">AIに送ったプロンプトも、AIが業務システムのデータを取りに行った履歴も、AIの種類を問わず同じ形式で記録されます。設定変更の履歴も残ります。監査や社内報告に必要な記録が、1か所に揃います。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="features__block">
+      <div class="features__intro">
+        <div class="features__intro-text">
+          <h3 class="features__intro-title"><span class="features__num">02</span><span class="features__intro-heading">AIを、<span class="features__intro-accent">効率よく使える</span></span></h3>
+          <p class="features__intro-desc">AIの利用枠は全社で共有し、部門ごとの利用量を見ながら上限を管理できます。社員は、許可された範囲の中で最新のAIモデルをいつもの操作感で選べます。</p>
+        </div>
+      </div>
+      <div class="features__cards">
+        <div class="features__card">
+          <h4 class="features__card-title">利用量とコストを、<br class="pc-br" />AI別・部門別に可視化</h4>
+          <div class="features__card-figure">
+            <img src="/images/features/feature_02-1.svg" width="281" height="150" loading="lazy" alt="営業・開発・管理の部門別の利用量が横棒グラフで示され、月末の着地予測も表示される" />
+          </div>
+          <div class="features__card-content">
+            <p class="features__card-body">誰がどのAIにどれだけ使ったかを、一つの画面で確認できます。月末の着地予測も表示されます。予算の超過に、早めに手を打てます。</p>
+          </div>
+        </div>
+        <div class="features__card">
+          <h4 class="features__card-title">AIの利用枠を、<br class="pc-br" />部門をまたいで全社で共有</h4>
+          <div class="features__card-figure">
+            <img src="/images/features/feature_02-2.svg" width="281" height="150" loading="lazy" alt="1つのAIの利用枠を営業・開発・管理の各部門で分け合い、部門ごとの上限は管理者が設定する" />
+          </div>
+          <div class="features__card-content">
+            <p class="features__card-body">プランに含まれるAIの利用枠（トークン）やデータ流量は全社で共有でき、部門ごとの上限は管理者が設定できます。部門ごとに契約を分けずに、全社で無駄なく使えます。</p>
+          </div>
+        </div>
+        <div class="features__card">
+          <h4 class="features__card-title">最新のAIモデルを、<br class="pc-br" />いつもの操作感で切り替え</h4>
+          <div class="features__card-figure">
+            <img src="/images/features/feature_02-3.svg" width="281" height="150" loading="lazy" alt="チャット画面のメニューから、提供元とAIモデルを選んで切り替えられる" />
+          </div>
+          <div class="features__card-content">
+            <p class="features__card-body">1つの画面で、使うAIとそのモデルを選んで使えます。管理者が許可した範囲の中で、社員が用途に合わせて選べます。統制を効かせながら、現場の生産性も上げられます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="features__block">
+      <div class="features__intro">
+        <div class="features__intro-text">
+          <h3 class="features__intro-title"><span class="features__num">03</span><span class="features__intro-heading">日々の業務システムと、<span class="features__intro-accent">つながる</span></span></h3>
+          <p class="features__intro-desc">営業、経理、開発と、部門ごとに使うシステムが違っても、MCPを通じて、同じ設定・同じ記録の下でAIとつなげます。各部門は、使い慣れたツールのまま、AIを業務に取り入れられます。</p>
+        </div>
+      </div>
+      <div class="features__services">
+        <div class="features__services-col">
+          <div class="features__services-cat">コミュニケーション</div>
+          <div class="features__services-chips">
+            <span>Gmail</span><span>Slack</span><span>Teams</span><span>Googleカレンダー</span>
+          </div>
+        </div>
+        <div class="features__services-col">
+          <div class="features__services-cat">ドキュメント・ファイル</div>
+          <div class="features__services-chips">
+            <span>Googleドキュメント</span><span>Notion</span><span>Googleスプレッドシート</span><span>Confluence</span><span>Box</span><span>Miro</span>
+          </div>
+        </div>
+        <div class="features__services-col">
+          <div class="features__services-cat">営業・マーケティング</div>
+          <div class="features__services-chips">
+            <span>Salesforce</span><span>HubSpot</span><span>GA4</span>
+          </div>
+        </div>
+        <div class="features__services-col">
+          <div class="features__services-cat">経理</div>
+          <div class="features__services-chips">
+            <span>freee会計</span><span>マネーフォワード</span>
+          </div>
+        </div>
+        <div class="features__services-col">
+          <div class="features__services-cat">開発・プロジェクト</div>
+          <div class="features__services-chips">
+            <span>GitHub</span><span>Jira</span><span>Wrike</span>
+          </div>
+        </div>
+        <p class="features__services-more">など</p>
+      </div>
+    </div>
+
+    <!-- 中間CTA① -->
+    <div class="mid-cta">
+      <p class="mid-cta__text">社内でのご検討にお使いいただける資料を、ご用意しています。</p>
+      <div class="mid-cta__buttons">
+        <div class="mid-cta__item">
+          <span class="mid-cta__micro">3分でわかる</span>
+          <a href="/download/" class="btn btn--ghost btn--lg">サービス資料請求</a>
+        </div>
+        <div class="mid-cta__item">
+          <span class="mid-cta__micro">お困りごと・ご不明点を解消</span>
+          <a href="#contact" class="btn btn--primary btn--lg">無料で相談する</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CAPABILITIES ========== -->
+<section class="capabilities section section--gray" id="capabilities">
+  <div class="container">
+    <h2 class="section__title">AI MONBANの主な機能</h2>
+    <p class="section__desc">AIの利用から、記録・コストの管理まで。主な機能を、実際の画面とあわせてご紹介します。</p>
+
+    <div class="cap__cards">
+      <div class="cap__card">
+        <span class="cap__card-en">Secure Chat</span>
+        <h3 class="cap__card-name">セキュアAIチャット</h3>
+        <div class="cap__card-screen">
+          <img src="/images/functions/securechat.png" width="978" height="490" loading="lazy" alt="AI MONBANのセキュアAIチャット画面。AIとモデルを選んで会話でき、右側に会話の統計とマスキングされた件数が表示される" />
+        </div>
+        <p class="cap__card-lead">許可されたAIとモデルを、1つの画面から選んで使えます。</p>
+        <ul class="cap__card-list">
+          <li>ブラウザから利用</li>
+          <li>AIとモデルを画面上で選択</li>
+          <li>管理者が決めた許可・マスキング・記録は自動適用</li>
+        </ul>
+      </div>
+
+      <div class="cap__card">
+        <span class="cap__card-en">Connections</span>
+        <h3 class="cap__card-name">接続管理</h3>
+        <div class="cap__card-screen">
+          <img src="/images/functions/connections.png" width="978" height="490" loading="lazy" alt="AI MONBANの接続管理画面。Google Docs・HubSpot・Slack・Notion・Salesforceなどの接続先が、接続状態とともに一覧で表示される" />
+        </div>
+        <p class="cap__card-lead">AIがつなぐ業務システムと、その認証情報を一元管理します。</p>
+        <ul class="cap__card-list">
+          <li>事前に審査したMCPサーバーの中から、接続先を選択</li>
+          <li>業務システムの認証情報（OAuthトークン）を一元管理</li>
+          <li>Salesforce・Gmail・Slack・GitHub・freee会計・マネーフォワードなどに対応</li>
+        </ul>
+      </div>
+
+      <div class="cap__card">
+        <span class="cap__card-en">Data Access Log / Operation Log</span>
+        <h3 class="cap__card-name">データアクセスログ・監査ログ</h3>
+        <div class="cap__card-screen">
+          <img src="/images/functions/dataaccesslog.png" width="978" height="490" loading="lazy" alt="AI MONBANのデータアクセスログ画面。日時・呼び出したAI・リソース名・データサイズ・ユーザーが一覧で記録される" />
+        </div>
+        <p class="cap__card-lead">AI MONBAN経由で、社員がどのAIに何を渡したか、管理者がどの設定を変えたかを、日時とともに記録します。</p>
+        <ul class="cap__card-list">
+          <li>セキュアAIチャットからAIに送ったプロンプト</li>
+          <li>AIから業務システムへの呼び出し</li>
+          <li>管理者によるユーザー・ロール・接続先の変更</li>
+        </ul>
+      </div>
+
+      <div class="cap__card">
+        <span class="cap__card-en">Cost &amp; Usage</span>
+        <h3 class="cap__card-name">コスト管理</h3>
+        <div class="cap__card-screen">
+          <img src="/images/functions/costusage.png" width="978" height="490" loading="lazy" alt="AI MONBANのコスト管理画面。利用量の推移グラフと、グループ別の利用状況が表示される" />
+        </div>
+        <p class="cap__card-lead">プランに含まれるAIの利用枠を全社で共有したうえで、テナント・グループ・ユーザーの単位で利用量を把握し、上限を管理します。</p>
+        <ul class="cap__card-list">
+          <li>利用枠は全社で共有し、グループごとに上限（トークン枠）を設定</li>
+          <li>上限に近づくと警告し、達すると新規リクエストを停止</li>
+          <li>トークン枠の補充を、しきい値と月間の回数上限で設定</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cap__tiles">
+      <div class="cap__tile">
+        <div class="cap__tile-heading">
+          <span class="cap__tile-en">AI Management</span>
+          <h3 class="cap__tile-name">AI管理</h3>
+        </div>
+        <p class="cap__tile-desc">社内で使えるAIを登録し、AIごとに使える接続先を割り当てます。</p>
+      </div>
+      <div class="cap__tile">
+        <div class="cap__tile-heading">
+          <span class="cap__tile-en">Access Control</span>
+          <h3 class="cap__tile-name">アクセス制御</h3>
+        </div>
+        <p class="cap__tile-desc">ユーザーやグループを登録し、使えるAI・業務システムと操作の範囲を設定します。</p>
+      </div>
+      <div class="cap__tile">
+        <div class="cap__tile-heading">
+          <span class="cap__tile-en">Data Masking</span>
+          <h3 class="cap__tile-name">データマスキング<span class="asterisk-note">※</span></h3>
+        </div>
+        <p class="cap__tile-desc">プロンプトや取得データに含まれる機密情報を、AIに渡る前に検出してマスクします。</p>
+        <p class="cap__tile-note">※データマスキングはオプションです。</p>
+      </div>
+    </div>
+
+    <!-- 中間CTA② -->
+    <div class="mid-cta">
+      <p class="mid-cta__text">自社の使い方に合うか、実際の画面でご確認いただけます。</p>
+      <div class="mid-cta__buttons">
+        <div class="mid-cta__item">
+          <span class="mid-cta__micro">オンラインで実施</span>
+          <a href="#contact" class="btn btn--primary btn--lg">デモを依頼する</a>
+        </div>
+        <div class="mid-cta__item">
+          <span class="mid-cta__micro">3分でわかる</span>
+          <a href="/download/" class="btn btn--ghost btn--lg">サービス資料請求</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== USE CASES ========== -->
+<section class="usecases section" id="usecases">
+  <div class="container">
+    <h2 class="section__title">主な活用シーン</h2>
+    <p class="section__desc">安全に使える仕組みがあるから、現場でAIに任せられることが増えます。AI MONBANを通した活用例をご紹介します。</p>
+    <div class="usecases__rows">
+      <div class="usecase">
+        <div class="usecase__visual">
+          <img src="/images/usecases/usecase_01.png" width="410" height="272" loading="lazy" alt="案件データのカードが並び、パソコンに向かう営業担当者。顧客名を出さずに、案件データを提案準備に活かすイメージ" />
+        </div>
+        <div class="usecase__content">
+          <div class="usecase__dept">営業部門</div>
+          <h3 class="usecase__title">顧客名を出さずに、案件データを提案準備に活かせる</h3>
+          <p class="usecase__body">Salesforceの案件情報や商談履歴をもとに、提案の骨子や構成案を整理できます。氏名や連絡先は取り込む際にAI MONBANでマスキングできるため、個人情報をAIに渡さずに使えます。<span class="asterisk-note">※</span></p>
+        </div>
+      </div>
+      <div class="usecase">
+        <div class="usecase__visual">
+          <img src="/images/usecases/usecase_02.png" width="410" height="272" loading="lazy" alt="会計データの書類から、盾のマークを経てAIにつながる。参照だけの権限で、会計データの確認をAIに任せるイメージ" />
+        </div>
+        <div class="usecase__content">
+          <div class="usecase__dept">経理部門</div>
+          <h3 class="usecase__title">参照だけの権限で、会計データの確認をAIに任せられる</h3>
+          <p class="usecase__body">freee会計やマネーフォワードの会計データを使って、月次の確認や集計を進められます。AI MONBANで操作権限を参照のみに設定でき、データが意図せず書き換えられるリスクを抑えられます。</p>
+        </div>
+      </div>
+      <div class="usecase">
+        <div class="usecase__visual">
+          <img src="/images/usecases/usecase_03.png" width="410" height="272" loading="lazy" alt="ノートパソコンの前で、AIに相談する開発担当者。APIキーを伏せたまま、エラーの原因を相談するイメージ" />
+        </div>
+        <div class="usecase__content">
+          <div class="usecase__dept">開発部門</div>
+          <h3 class="usecase__title">APIキーを伏せたまま、エラーの原因をAIに相談できる</h3>
+          <p class="usecase__body">AI MONBANのチャットにエラーログや設定ファイルを貼り付けて、原因の切り分けや修正方針をAIに相談できます。含まれるAPIキーやパスワードは、AIに渡る前に検出して取り除けます。<span class="asterisk-note">※</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="usecases__note">※データマスキングはオプションです。</p>
+  </div>
+</section>
+
+<!-- ========== PRICING ========== -->
+<section class="pricing section section--gray" id="pricing">
+  <div class="container">
+    <h2 class="section__title">料金プラン</h2>
+    <p class="section__desc">統制したい範囲に合わせて、3つのプランからお選びいただけます。</p>
+
+    <div class="pricing__scope">
+      <picture>
+        <source media="(max-width: 1023px)" srcset="/images/pricing/pricing_scope_sp.svg" width="480" height="624" />
+        <img src="/images/pricing/pricing_scope_pc.svg" width="1112" height="256" loading="lazy" alt="料金プランごとの統制範囲。Chatプランは社員とAIのあいだ（AI MONBAN Chat）を、GatewayプランはAIと業務システムのあいだ（AI MONBAN Gateway）を統制する。Enterpriseプランは両方の範囲を統制する。" />
+      </picture>
+    </div>
+    <p class="pricing__scope-note">※Enterpriseプランは、ChatプランとGatewayプランの範囲をあわせて統制します。</p>
+
+    <div class="pricing__cards">
+      <div class="pricing__card pricing__card--chat">
+        <h3 class="pricing__card-name">Chatプラン</h3>
+        <p class="pricing__card-audience">社員が使うAIを、会社として用意して統制したい企業向け</p>
+        <div class="pricing__card-features">
+          <div class="pricing__card-field-label">主な機能</div>
+          <ul class="pricing__card-list">
+            <li>セキュアAIチャット</li>
+            <li>AI管理</li>
+            <li>アクセス制御</li>
+            <li>コスト管理</li>
+            <li>ログ（セキュアAIチャットからAIに送ったプロンプト）</li>
+          </ul>
+        </div>
+        <div class="pricing__card-field pricing__card-field--usage">
+          <div class="pricing__card-field-label">利用枠</div>
+          <ul class="pricing__card-list pricing__card-list--field"><li>トークン込み（全社で共有）</li></ul>
+        </div>
+        <div class="pricing__card-field pricing__card-field--masking">
+          <div class="pricing__card-field-label">マスキング範囲<span class="asterisk-note">※</span></div>
+          <ul class="pricing__card-list pricing__card-list--field"><li>プロンプトとAIの応答</li></ul>
+        </div>
+      </div>
+
+      <div class="pricing__card pricing__card--gateway">
+        <h3 class="pricing__card-name">Gatewayプラン</h3>
+        <p class="pricing__card-audience">いま使っているAIツールはそのままに、AIがつなぐ業務システムを統制したい企業向け</p>
+        <div class="pricing__card-features">
+          <div class="pricing__card-field-label">主な機能</div>
+          <ul class="pricing__card-list">
+            <li>接続管理</li>
+            <li>アクセス制御（ツール単位の読み取り・書き込み）</li>
+            <li>ログ（AIから業務システムへの呼び出し）</li>
+          </ul>
+        </div>
+        <div class="pricing__card-field pricing__card-field--usage">
+          <div class="pricing__card-field-label">利用枠</div>
+          <ul class="pricing__card-list pricing__card-list--field"><li>データ流量込み（全社で共有）</li></ul>
+        </div>
+        <div class="pricing__card-field pricing__card-field--masking">
+          <div class="pricing__card-field-label">マスキング範囲<span class="asterisk-note">※</span></div>
+          <ul class="pricing__card-list pricing__card-list--field"><li>業務システムから取得したデータ</li></ul>
+        </div>
+      </div>
+
+      <div class="pricing__card pricing__card--enterprise">
+        <h3 class="pricing__card-name">Enterpriseプラン</h3>
+        <p class="pricing__card-audience">社員が使うAIと、AIがつなぐ業務システムの両方を統制したい企業向け</p>
+        <div class="pricing__card-features">
+          <div class="pricing__card-field-label">主な機能</div>
+          <ul class="pricing__card-list">
+            <li class="pricing__card-list-highlight">ChatとGatewayの機能をすべて含む</li>
+            <li>高度マスキング・カスタムルール</li>
+            <li>専任サポート・SLA保証</li>
+            <li>オンプレミス・プライベートクラウド</li>
+          </ul>
+        </div>
+        <div class="pricing__card-field pricing__card-field--usage">
+          <div class="pricing__card-field-label">利用枠</div>
+          <ul class="pricing__card-list pricing__card-list--field"><li>トークン・データ流量込み（全社で共有）</li></ul>
+        </div>
+        <div class="pricing__card-field pricing__card-field--masking">
+          <div class="pricing__card-field-label">マスキング範囲<span class="asterisk-note">※</span></div>
+          <ul class="pricing__card-list pricing__card-list--field"><li>プロンプトとAIの応答</li><li>業務システムから取得したデータ</li></ul>
+        </div>
+      </div>
+    </div>
+    <p class="pricing__note">※データマスキングはオプションです。</p>
+
+    <div class="pricing__cta">
+      <span class="pricing__cta-micro">ご利用人数や構成をお伺いして、お見積りします</span>
+      <div class="pricing__cta-buttons">
+        <a href="#contact" class="btn btn--primary btn--lg">見積もりを依頼する</a>
+        <a href="/download/" class="btn btn--ghost btn--ghost-primary btn--lg">サービス資料請求</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 利用の流れ ========== -->
+<section class="flow section" id="flow">
+  <div class="container">
+    <h2 class="section__title">ご利用の流れ</h2>
+    <p class="section__desc">お問い合わせから運用開始までの流れをご紹介します。</p>
+    <div class="flow__steps">
+      <div class="flow__step">
+        <div class="flow__step-label">STEP 1</div>
+        <h3 class="flow__title">お問い合わせ</h3>
+        <p class="flow__desc">フォームより<a href="#contact">お問い合わせ</a>ください。</p>
+        <div class="flow__visual"><img src="/images/flow/flow_step1.png" width="78" height="78" loading="lazy" alt="" /></div>
+      </div>
+
+      <div class="flow__step">
+        <div class="flow__step-label">STEP 2</div>
+        <h3 class="flow__title">ヒアリング</h3>
+        <p class="flow__desc">現状の課題やご要件をお伺いします。</p>
+        <div class="flow__visual"><img src="/images/flow/flow_step2.png" width="99" height="78" loading="lazy" alt="" /></div>
+      </div>
+
+      <div class="flow__step">
+        <div class="flow__step-label">STEP 3</div>
+        <h3 class="flow__title">ご提案</h3>
+        <p class="flow__desc">ご要望に合わせた導入プランをご提案します。</p>
+        <div class="flow__visual"><img src="/images/flow/flow_step3.png" width="122" height="79" loading="lazy" alt="" /></div>
+      </div>
+
+      <div class="flow__step">
+        <div class="flow__step-label">STEP 4</div>
+        <h3 class="flow__title">環境構築</h3>
+        <p class="flow__desc">ご提案内容にもとづき環境を構築します。</p>
+        <div class="flow__visual"><img src="/images/flow/flow_step4.png" width="104" height="80" loading="lazy" alt="" /></div>
+      </div>
+
+      <div class="flow__step">
+        <div class="flow__step-label">STEP 5</div>
+        <h3 class="flow__title">運用開始</h3>
+        <p class="flow__desc">ご利用開始いただけます。</p>
+        <div class="flow__visual"><img src="/images/flow/flow_step5.png" width="98" height="76" loading="lazy" alt="" /></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="faq section section--gray" id="faq">
+  <div class="container">
+    <h2 class="section__title">よくある質問</h2>
+    <p class="section__desc">導入をご検討中の方から、よくいただくご質問をまとめました。</p>
+    <div class="faq__list">
+
+      <div class="faq__item">
+        <button class="faq__question" aria-expanded="false">
+          「複数のAIをひとつの窓口に」とは、具体的にどういうことですか？
+          <span class="faq__icon">+</span>
+        </button>
+        <div class="faq__answer">
+          <p>企業のAI利用には、大きく2つの経路があります。社員がチャットでAIを使う経路と、AIエージェントが業務システムのデータに触る経路です。従来はそれぞれ別のツール・別の契約・別のログで運用されてきました。AI MONBANはこの2つの経路をひとつのゲートウェイに通し、どのAIを使っても同じマスキング・監査ログ・権限・コスト管理が適用される状態をつくります。<a href="/download/">AI MONBANの詳しい資料はこちらから</a>。</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" aria-expanded="false">
+          既存のChatGPT Enterprise等と何が違いますか？
+          <span class="faq__icon">+</span>
+        </button>
+        <div class="faq__answer">
+          <p>ChatGPT EnterpriseはOpenAI製品の中だけで完結する管理機能です。AI MONBANは特定のAIに依存しない共通の窓口なので、ChatGPT・Claude・Geminiを併用しても、社内ルールとログは一本のままです。モデルを追加しても乗り換えても、統制の仕組みを作り直す必要がありません。<a href="/download/">AI MONBANの詳しい資料はこちらから</a>。</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" aria-expanded="false">
+          OpenRouter等のLLMゲートウェイとは何が違いますか？
+          <span class="faq__icon">+</span>
+        </button>
+        <div class="faq__answer">
+          <p>モデルの選択肢とコスト最適化という点では狙いが重なりますが、対象が違います。汎用ゲートウェイは開発者個人向けで、送信内容のマスキングも部門単位の権限管理もありません。AI MONBANは企業向けに、送信前マスキング・全リクエストの監査ログ・ロール／部門予算・データ主権（国内事業者・ISMS認証）を前提に設計しています。掲載するモデルも審査済みのものに限定します。<a href="/download/">AI MONBANの詳しい資料はこちらから</a>。</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" aria-expanded="false">
+          シャドーAI対策になりますか？
+          <span class="faq__icon">+</span>
+        </button>
+        <div class="faq__answer">
+          <p>シャドーAI対策では、禁止することよりも、会社として安全に使えるAI環境を用意することが重要です。AI MONBANは、管理者が使ってよいAIと渡してよい情報を決められる一方で、社員は複数のAIを普段どおりの操作感で使えます。個人アカウントに頼る理由をなくしていく考え方です。<a href="/download/">AI MONBANの詳しい資料はこちらから</a>。</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" aria-expanded="false">
+          チャット機能は既存のChatGPT/Claudeと同じように使えますか？
+          <span class="faq__icon">+</span>
+        </button>
+        <div class="faq__answer">
+          <p>はい。見た目・操作感はChatGPTに近いチャット画面を提供します。裏側のモデルはChatGPT・Claude・Gemini等から管理者が選択・割り当て可能です。違いは入力内容が自動マスキングされてからAIへ送信される点と、すべての会話ログが監査証跡として保存される点です。<a href="/download/">各画面のイメージは、資料よりご確認いただけます</a>。</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" aria-expanded="false">
+          データマスキングはどのように機能しますか？
+          <span class="faq__icon">+</span>
+        </button>
+        <div class="faq__answer">
+          <p>プロンプト（ユーザー入力）とMCPレスポンス（外部データ）の両方に対して、個人情報（氏名・電話番号・メールアドレス・住所等）を検出し自動でマスキングしてからAIへ送信します。どのAIを経由する場合も同じルールが適用されます。マスキングルールはカスタマイズ可能で、業界固有の機密情報パターンにも対応します（<a href="#contact">詳細はお問い合わせください</a>）。</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" aria-expanded="false">
+          AIごとの利用量やコストは把握できますか？
+          <span class="faq__icon">+</span>
+        </button>
+        <div class="faq__answer">
+          <p>はい。AI別・部門別・ユーザー別の利用量とコストを、一つの画面で確認できます。プランに含まれるAIの利用枠（トークン）は全社で共有でき、部門などのグループごとに上限を設定できます。上限に近づくと警告し、達すると新規リクエストを停止します。実際の画面を見ながらご案内することも可能です。<a href="#contact">デモをご希望の方はお気軽にお問い合わせください</a>。</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" aria-expanded="false">
+          MCPに対応していないSaaSや社内システムも接続できますか？
+          <span class="faq__icon">+</span>
+        </button>
+        <div class="faq__answer">
+          <p>AI MONBANは、MCPサーバーを通じて業務システムと接続します。現在は、Salesforce・Gmail・Slack・GitHub・freee会計・マネーフォワードなどに対応しています。MCPに対応していないSaaSや社内システムについては、個別の接続要件をお伺いしますので、<a href="#contact">お気軽にお問い合わせください</a>。</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" aria-expanded="false">
+          データはどこに保存されますか？セキュリティは？
+          <span class="faq__icon">+</span>
+        </button>
+        <div class="faq__answer">
+          <p>AI MONBANはプロキシ・ゲートウェイ層として動作します。データの保存ポリシーはご要件に応じて設定可能です。エンタープライズプランではオンプレミス・プライベートクラウドへの展開もご相談いただけます。認証・認可基盤には、エンタープライズ用途で実績のあるアイデンティティ管理スタックを採用しています。提供元のDataSignはISMS（ISO/IEC 27001）認証を取得しており、情報セキュリティマネジメント体制のもとで運用しています。セキュリティ要件についての詳細は、<a href="#contact">お気軽にお問い合わせください</a>。</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" aria-expanded="false">
+          トライアルは可能ですか？
+          <span class="faq__icon">+</span>
+        </button>
+        <div class="faq__answer">
+          <p>AI MONBANは、導入をご検討中の企業様向けにトライアルを実施しております。トライアルにご参加いただくと、製品開発へのフィードバック参加・優待価格でのご利用が可能です。<a href="#contact">お問い合わせフォーム</a>より「トライアル希望」とご記入ください。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section class="contact section" id="contact">
+  <div class="container">
+    <h2 class="section__title">小さな疑問から、<br />お気軽にお問い合わせください。</h2>
+    <p class="section__desc">
+      資料請求・デモ依頼・お見積り・トライアルのご相談など、AI MONBANに関することを承ります。<br />
+      担当者より2営業日以内にご返信いたします。
+    </p>
+    <div class="contact__inner">
+      <div class="contact__form-hubspot" id="hubspotForm"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="#" class="header__logo header__logo--dark">
+        <img src="/images/ai-monban-logo.png" alt="AI MONBAN" class="logo-img logo-img--white" />
+      </a>
+      <p class="footer__tagline">AIの統制と活用をひとつにする、<br class="pc-br" />AIゲートウェイ</p>
+      <p class="footer__cert">DataSignはISMS（ISO/IEC 27001）認証取得済み</p>
+      <div class="footer__brand-cta">
+        <a href="#contact" class="btn btn--primary btn--sm">無料で相談する</a>
+        <a href="/download/" class="btn btn--ghost btn--ghost-primary btn--sm">資料請求</a>
+      </div>
+    </div>
+    <div class="footer__col">
+      <h4>AI MONBAN</h4>
+      <a href="#about">AI MONBANとは</a>
+      <a href="#features">特長</a>
+      <a href="#capabilities">機能</a>
+      <a href="#usecases">活用シーン</a>
+      <a href="#pricing">料金プラン</a>
+      <a href="#flow">ご利用の流れ</a>
+      <a href="#faq">よくある質問</a>
+      <a href="/news/">ニュース</a>
+      <a href="/column/">コラム</a>
+    </div>
+    <div class="footer__right">
+      <div class="footer__col">
+        <h4>運営会社</h4>
+        <a href="https://datasign.jp" target="_blank" rel="noopener">株式会社DataSign</a>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title--mixed-case">DataSignのサービス</h4>
+        <a href="https://webtru.io/" target="_blank" rel="noopener">webtru<span class="footer__service-desc">：同意管理ツール</span></a>
+        <a href="https://ai-optimeter.com/" target="_blank" rel="noopener">AI Optimeter<span class="footer__service-desc">：AIトラフィック解析ツール</span></a>
+        <a href="https://oshiete-url.jp/" target="_blank" rel="noopener">教えてURL<span class="footer__service-desc">：ウェブサービスリスト販売サービス</span></a>
+        <a href="https://bunsin.io/business/index.html" target="_blank" rel="noopener">Bunsin for Business<span class="footer__service-desc">：法人向け<br />メールアドレス保護サービス</span></a>
+        <a href="https://bunsin.io/" target="_blank" rel="noopener">Bunsin<span class="footer__service-desc">：個人向けメールアドレス保護アプリ</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>&copy; 2026 DataSign Inc. All rights reserved.</p>
+    <div class="footer__legal">
+      <a href="privacy-policy/">プライバシーポリシー</a>
+      <a href="tos/">利用規約</a>
+      <a href="https://datasign.jp/pii_policy/">個人情報保護方針</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== SEMINAR POPUP (一時停止中：終了したセミナーのため。再利用時はコメントアウトを解除) ==========
+<aside class="seminar-popup" id="seminarPopup" role="complementary" aria-label="共催セミナーのご案内" hidden>
+  <button class="seminar-popup__close" id="seminarPopupClose" aria-label="閉じる">×</button>
+  <a href="https://us02web.zoom.us/webinar/register/WN_Ap_4vYeeRS2rzJfnZkebow#/registration" target="_blank" rel="noopener" class="seminar-popup__link">
+    <div class="seminar-popup__label">共催オンラインセミナー</div>
+    <h3 class="seminar-popup__title">
+      ガバナンスこそAIエージェント活用の要<br />
+      <span class="seminar-popup__subtitle">～自律型時代のリスクと実践的なガバナンスを考える</span>
+    </h3>
+    <div class="seminar-popup__meta">
+      <div class="seminar-popup__meta-row"><span class="seminar-popup__meta-label">配信開始</span>8月25日（火）16:00～17:00</div>
+      <div class="seminar-popup__meta-row"><span class="seminar-popup__meta-label">登壇</span>渡邉佳子（BICP DATA代表）× 太田祐一（DataSign代表）</div>
+      <div class="seminar-popup__meta-row"><span class="seminar-popup__meta-label">共催</span>株式会社ビーアイシーピー・データ（BICP DATA）</div>
+    </div>
+    <div class="seminar-popup__cta">お申込みはこちら →</div>
+  </a>
+</aside>
+-->
+
+<script src="script.js"></script>
+<script src="/webmcp-top.js"></script>
+<script charset="utf-8" type="text/javascript" src="//js-na2.hsforms.net/forms/embed/v2.js"></script>
+<script>
+  hbspt.forms.create({
+    portalId: "3939826",
+    formId: "c4338d25-9b77-4752-8b1a-d0a86928f4aa",
+    region: "na2",
+    target: "#hubspotForm"
+  });
+</script>
+</body>
+</html>

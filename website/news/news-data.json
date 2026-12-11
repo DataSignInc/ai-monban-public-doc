@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "20260825_bicpdata",
+    "title": "【共催セミナー】ガバナンスこそAIエージェント活用の要～自律型時代のリスクと実践的なガバナンスを考える",
+    "date": "2026-07-28",
+    "category": "info",
+    "hasExternalLink": false,
+    "externalUrl": null,
+    "externalLabel": null
+  },
+  {
+    "slug": "20260626_tmips",
+    "title": "【共催セミナー】AIガバナンス「なぜ・何を・どう備えるか」を解説",
+    "date": "2026-06-09",
+    "category": "info",
+    "hasExternalLink": false,
+    "externalUrl": null,
+    "externalLabel": null
+  },
+  {
+    "slug": "ai-monban-release",
+    "title": "『AI MONBAN』6月9日から提供開始",
+    "date": "2026-06-09",
+    "category": "press-release",
+    "hasExternalLink": true,
+    "externalUrl": "https://prtimes.jp/（仮）",
+    "externalLabel": "PR TIMES"
+  }
+]

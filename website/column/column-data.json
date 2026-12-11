@@ -1,0 +1,74 @@
+{
+  "settings": {
+    "featuredMinArticles": 4
+  },
+  "top": {
+    "title": "コラム｜AIゲートウェイ『AI MONBAN』",
+    "description": "AI MONBANコラムは、AIガバナンスやセキュリティ、生成AIの導入・活用まで、企業がAIを安心して使いこなすための基礎知識と実践のポイントを解説するコラムです。"
+  },
+  "categories": [
+    {
+      "slug": "ai-governance-security-category",
+      "name": "AIガバナンス・セキュリティ",
+      "lead": [
+        "生成AIやAIエージェントの利用に伴うリスクや、社内ルール・管理体制の整え方を解説。",
+        "企業がAIを安全に活用するための考え方と対策を紹介します。"
+      ],
+      "title": "AIガバナンス・セキュリティの記事一覧｜AIゲートウェイ『AI MONBAN』",
+      "description": "AIゲートウェイ、MCP、AIエージェントの権限管理など、企業がAIを安全に使うためのAIガバナンス・セキュリティの基礎知識と実務のポイントを解説。管理の考え方から運用の進め方まで、役立つ記事をまとめています。"
+    }
+  ],
+  "people": [
+    {
+      "id": "ota",
+      "slug": "ota-author",
+      "name": "太田 祐一",
+      "affiliation": "株式会社DataSign",
+      "jobTitle": "代表取締役",
+      "shortTitle": "株式会社DataSign代表取締役",
+      "image": "/images/column/author_ota.jpg",
+      "imageWidth": 754,
+      "imageHeight": 754,
+      "icon": "/images/column/author_ota_icon.jpg",
+      "iconWidth": 96,
+      "iconHeight": 96,
+      "careers": [
+        "株式会社DataSign 代表取締役",
+        "一般社団法人MyDataJapan 常務理事",
+        "デジタル庁 Trusted Web推進協議会 委員",
+        "総務省・経産省 情報信託機能の認定スキームの在り方に関する検討会 委員",
+        "経済産業省 Web3.0・ブロックチェーンを活用したデジタル公共財等構築実証事業 アドバイザリーボード",
+        "総務省 ICTサービスの利用環境の整備に関する研究会 利用者情報に関するワーキンググループ 構成員",
+        "デジタル庁 プラットフォームにおけるデータ取扱いルールの実装に関するサブワーキンググループ構成員",
+        "JIS Q 15001（Pマーク）JIS原案作成委員会 委員",
+        "JIS X 29184（オンラインにおけるプライバシーに関する通知及び同意）JIS原案作成委員会 委員",
+        "JIS Q 27701（プライバシー情報マネジメント）JIS原案作成委員会 事務局",
+        "JIS X 22739（ブロックチェーン及び分散型台帳技術－用語）JIS原案作成委員会 事務局"
+      ],
+      "bio": [
+        "DMPやMAツールなど企業主体でパーソナルデータを活用するシステムを開発してきたが、個人がコントロールできない不透明な状態でのデータ収集・活用に限界を感じ、データ活用の透明性確保と個人を中心とした公正なデータ流通を実現するため、株式会社DataSignを設立。",
+        "AI MONBANを立ち上げ、プロダクトの方針策定を手がける。データ保護とシステム開発の知見をもとに、企業が生成AIやAIエージェントを安全に活用できる仕組みづくりに取り組んでいる。"
+      ],
+      "title": "太田 祐一（株式会社DataSign 代表取締役）の監修記事一覧｜AIゲートウェイ『AI MONBAN』",
+      "description": "AI MONBANコラムの監修者、株式会社DataSign代表取締役 太田 祐一のプロフィールと、監修した記事の一覧です。"
+    }
+  ],
+  "articles": [
+    {
+      "slug": "ai-gateway",
+      "title": "AI Gatewayとは？役割・種類と導入前に決めることを解説",
+      "seoTitle": "AI Gatewayとは？役割・種類と導入前に決めることを解説｜AI MONBAN",
+      "description": "AI Gateway（AIゲートウェイ）とは、アプリやAIツールとAIモデル・外部ツールの間に置き、AIの利用をまとめて管理する仕組みです。API Gatewayとの違い、主な機能とメリット、種類、導入前に決めておきたいことを解説します。",
+      "category": "ai-governance-security-category",
+      "author": "ota",
+      "supervisor": "ota",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "thumbnail": "/images/column/ai-gateway_thumbnail.png",
+      "thumbnailWidth": 1530,
+      "thumbnailHeight": 852,
+      "recommended": true,
+      "learnings": []
+    }
+  ]
+}
