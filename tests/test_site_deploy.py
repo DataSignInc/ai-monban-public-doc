@@ -67,6 +67,26 @@ class SiteDeployTest(unittest.TestCase):
         self.assertEqual(plan.added, ["index.html", "news/index.html"])
         self.assertEqual(plan.deleted, [])
 
+    def test_only_deleted_is_not_clean(self):
+        # sync --delete が消し損ねたもの（S3 にだけある）だけでも、同期後の照合は失敗させる
+        listing = {
+            "Contents": [
+                {"Key": "index.html", "ETag": etag(b"<html>top</html>")},
+                {"Key": "news/index.html", "ETag": etag(b"<html>news</html>")},
+                {"Key": "left-over.html", "ETag": etag(b"x")},
+            ]
+        }
+        plan = site_deploy.make_plan(self.root, listing)
+        self.assertEqual((plan.added, plan.changed), ([], []))
+        self.assertEqual(plan.deleted, ["left-over.html"])
+        self.assertFalse(plan.clean)
+
+    def test_main_check_exit_code(self):
+        # deploy.yml と website-ci.yml は、この終了コードでジョブを止める
+        self.assertEqual(site_deploy.main(["check", "--source", str(self.root), "--required", "index.html"]), 0)
+        write(self.root, ".DS_Store", b"x")
+        self.assertEqual(site_deploy.main(["check", "--source", str(self.root), "--required", "index.html"]), 1)
+
     def test_check_passes_for_normal_folder(self):
         self.assertEqual(site_deploy.check(self.root, ["index.html"]), [])
 
