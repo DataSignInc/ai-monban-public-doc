@@ -1,0 +1,41 @@
+name: Website CI
+
+# ホームページ（website/）とデプロイの照合スクリプトの確認（RDT-1906）。デプロイはしない。
+on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - "website/**"
+      - "scripts/**"
+      - "deploy/**"
+      - "tests/**"
+      - ".github/workflows/deploy.yml"
+      - ".github/workflows/website-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Unit tests (deploy/site_deploy.py)
+        run: python3 -m unittest discover -s tests -t .
+
+      - name: Check website folder
+        run: python3 -m deploy.site_deploy check --source website --required index.html --required site.webmanifest
+
+      # ニュース・コラムの一覧の生成し忘れを止める
+      - name: Generated lists are up to date
+        run: |
+          node scripts/build-news.js
+          node scripts/build-column.js
+          git diff --exit-code -- website || {
+            echo "::error::node scripts/build-news.js と node scripts/build-column.js を実行してからコミットしてください"
+            exit 1
+          }
