@@ -72,6 +72,12 @@ jobs:
           for key in $LEGAL_PAGES; do
             test -s "$SOURCE_DIR/$key" || { echo "::error::$SOURCE_DIR/$key がありません"; exit 1; }
           done
+          # website/ に置くのは規約の 2 ページだけ（ホームページのそれ以外は別のリポジトリが持つ）
+          extra=$(cd "$SOURCE_DIR" && find . -type f | sed 's|^\./||' | grep -v -x -F -e tos/index.html -e privacy-policy/index.html || true)
+          if [ -n "$extra" ]; then
+            echo "::error::$SOURCE_DIR/ には規約の 2 ページ以外を置かないでください: $(echo "$extra" | tr '\n' ' ')"
+            exit 1
+          fi
 
       - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
         with:

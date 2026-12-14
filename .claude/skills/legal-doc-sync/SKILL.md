@@ -18,9 +18,12 @@ argument-hint: "<Googleドキュメントの共有URL> [反映先: privacy-polic
 - 法務文書はルートの `privacy-policy.md` と `terms-of-service.md` の2つ。ビルドは無く、
   ホームページの `/privacy-policy/` と `/tos/` が `raw.githubusercontent.com` 経由で
   **main ブランチ**の内容を読み込んで表示する（main にマージした時点で公開される）
-- 2026-12 からホームページ本体（`website/`）と生成スクリプト（`scripts/`）もこのリポジトリにある
-  （RDT-1906）。このスキルでは触らない。`develop` → `main` のリリース PR には
-  ホームページの変更も同乗するため、法務文書は公開してよい状態になってから `develop` に入れる
+- `/privacy-policy/` と `/tos/` のページの HTML（`website/privacy-policy/index.html`、
+  `website/tos/index.html`）もこのリポジトリにあり、`website/**` を変えた push で
+  `.github/workflows/deploy.yml` が S3 に置く（RDT-1914）。このスキルでは触らない。
+  ホームページのそれ以外は別の社内リポジトリにあり、このリポジトリのリリースには同乗しない
+- `develop` → `main` のリリース PR には `develop` に入っている法務文書の変更がすべて乗るため、
+  法務文書は公開してよい状態になってから `develop` に入れる
 - `develop`/`main` の両ブランチにPR必須のルールセットが設定済み（2026-08-21〜）。
   直接pushはできないため、必ず作業ブランチ→PRの手順を踏む
 - CIワークフロー（2026-08-21追加）:

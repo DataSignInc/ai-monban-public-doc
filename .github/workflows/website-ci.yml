@@ -1,14 +1,12 @@
 name: Website CI
 
-# ホームページ（website/）とデプロイの照合スクリプトの確認（RDT-1906）。デプロイはしない。
+# 規約の 2 ページ（website/）の確認（RDT-1906、RDT-1914）。デプロイはしない。
+# website/ に置くのは tos/index.html と privacy-policy/index.html だけ（deploy.yml の事前チェックと同じ）。
 on:
   pull_request:
     branches: [develop, main]
     paths:
       - "website/**"
-      - "scripts/**"
-      - "deploy/**"
-      - "tests/**"
       - ".github/workflows/deploy.yml"
       - ".github/workflows/website-ci.yml"
 
@@ -18,24 +16,19 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
 
-      - name: Unit tests (deploy/site_deploy.py)
-        run: python3 -m unittest discover -s tests -t .
-
-      - name: Check website folder
-        run: python3 -m deploy.site_deploy check --source website --required index.html --required site.webmanifest
-
-      # ニュース・コラムの一覧の生成し忘れを止める
-      - name: Generated lists are up to date
+      - name: Only the two legal pages are in website/
         run: |
-          node scripts/build-news.js
-          node scripts/build-column.js
-          git diff --exit-code -- website || {
-            echo "::error::node scripts/build-news.js と node scripts/build-column.js を実行してからコミットしてください"
+          for key in tos/index.html privacy-policy/index.html; do
+            test -s "website/$key" || { echo "::error::website/$key がありません"; exit 1; }
+          done
+          extra=$(cd website && find . -type f | sed 's|^\./||' | grep -v -x -F -e tos/index.html -e privacy-policy/index.html || true)
+          if [ -n "$extra" ]; then
+            echo "::error::website/ には規約の 2 ページ以外を置かないでください: $(echo "$extra" | tr '\n' ' ')"
             exit 1
-          }
+          fi
