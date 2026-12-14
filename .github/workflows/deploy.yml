@@ -18,13 +18,17 @@ name: Deploy
 # - 置く前と後に、2 つのキーの ETag とファイルの MD5 を照合する。置いたあとは一致しなければ失敗。
 #   照合（head-object）の失敗は握りつぶさない。ListBucket が無いので、キーが無いときも 404 ではなく
 #   403 になる。どちらもジョブを止め、置く処理には進まない。
+#   キーが S3 から消えた（新しいバケットを含む）ときは、このワークフローでは戻せない。AWS の管理者が
+#   website/ の同じファイルを `aws s3 cp --content-type text/html` で 1 回置いてから、Deploy を実行し直す。
 # - paths にこのワークフローを入れていないのは、ワークフローを変えただけで本番に置かれないようにするため。
 #   ワークフローを変えたあとは workflow_dispatch の dry_run で確かめる。
 on:
   push:
     branches: [develop, main]
+    # 置くのはこの 2 ファイルだけなので、起動もこの 2 ファイルの変更に限る（LEGAL_PAGES と同じ）
     paths:
-      - "website/**"
+      - "website/tos/index.html"
+      - "website/privacy-policy/index.html"
   workflow_dispatch:
     inputs:
       dry_run:
