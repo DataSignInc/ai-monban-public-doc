@@ -22,12 +22,15 @@ jobs:
         with:
           persist-credentials: false
 
+      # LEGAL_PAGES は deploy.yml の同名の env と同じにする
       - name: Only the two legal pages are in website/
+        env:
+          LEGAL_PAGES: "tos/index.html privacy-policy/index.html"
         run: |
-          for key in tos/index.html privacy-policy/index.html; do
+          for key in $LEGAL_PAGES; do
             test -s "website/$key" || { echo "::error::website/$key がありません"; exit 1; }
           done
-          extra=$(cd website && find . -type f | sed 's|^\./||' | grep -v -x -F -e tos/index.html -e privacy-policy/index.html || true)
+          extra=$(cd website && find . -type f | sed 's|^\./||' | grep -v -x -F -f <(printf '%s\n' $LEGAL_PAGES) || true)
           if [ -n "$extra" ]; then
             echo "::error::website/ には規約の 2 ページ以外を置かないでください: $(echo "$extra" | tr '\n' ' ')"
             exit 1
