@@ -19,7 +19,7 @@ argument-hint: "<Googleドキュメントの共有URL> [反映先: privacy-polic
   ホームページの `/privacy-policy/` と `/tos/` が `raw.githubusercontent.com` 経由で
   **main ブランチ**の内容を読み込んで表示する（main にマージした時点で公開される）
 - `/privacy-policy/` と `/tos/` のページの HTML（`website/privacy-policy/index.html`、
-  `website/tos/index.html`）もこのリポジトリにあり、`website/**` を変えた push で
+  `website/tos/index.html`）もこのリポジトリにあり、`website/tos/index.html` か `website/privacy-policy/index.html` を変えた push で
   `.github/workflows/deploy.yml` が S3 に置く（RDT-1914）。このスキルでは触らない。
   ホームページのそれ以外は別の社内リポジトリにあり、このリポジトリのリリースには同乗しない
 - `develop` → `main` のリリース PR には `develop` に入っている法務文書の変更がすべて乗るため、
