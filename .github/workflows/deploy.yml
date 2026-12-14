@@ -1,17 +1,24 @@
 name: Deploy
 
-# ホームページ（website/）を S3 に同期し、CloudFront を invalidation する（Notion RDT-1906）。
+# 規約の 2 ページ（website/tos/index.html、website/privacy-policy/index.html）を S3 に置き、
+# CloudFront を invalidation する（Notion RDT-1906、RDT-1914）。
 # develop への push で develop 環境、main への push で ai-monban.com に出る。
-# 手本は green_cheese の deploy.yml（bunsin.io、RDT-1781）。
 #
+# - ホームページのそれ以外は別の社内リポジトリがデプロイする。同じバケットなので、このワークフローは
+#   2 つのキーを `aws s3 cp` で上書きするだけにし、sync も --delete も使わない。
+#   ロールの IAM も、この 2 キーの Put / Get だけに絞ってある（List / Delete は無い）。
+# - 規約の本文（ルートの *.md）は、ページがブラウザから raw.githubusercontent.com の main を読む。
+#   md の変更ではこのワークフローは動かない（デプロイは要らない）。
 # - AWS へは OIDC で GitHub Environment（develop / production）ごとのロールを引き受ける
-#   （ai-monban-infra-ops の terraform/modules/github_actions_role。信頼条件は environment の完全一致）。
+#   （ai-monban-infra-ops の terraform/modules/github_actions_role の github_actions_website。
+#   信頼条件は environment の完全一致）。
 #   Environment は develop ブランチ / main ブランチに制限する（このワークフローより先に GitHub で作る）。
 # - ロール ARN（secret AWS_ROLE_ARN）、バケット名（vars.WEBSITE_BUCKET）、distribution ID
 #   （vars.WEBSITE_DISTRIBUTION_ID）は、infra-ops の Terraform が Environment に書く。
-# - 同期は `aws s3 sync --delete`。website/ にないファイルは S3 から消える。S3 に直接置かないこと（README）。
-# - 同期の前後に、website/ と S3 の中身を照合する（deploy/site_deploy.py plan）。同期のあとは差分ゼロでなければ失敗。
-# - paths にこのワークフローや deploy/ を入れていないのは、ワークフローを変えただけで本同期が走らないようにするため。
+# - 置く前と後に、2 つのキーの ETag とファイルの MD5 を照合する。置いたあとは一致しなければ失敗。
+#   照合（head-object）の失敗は握りつぶさない。ListBucket が無いので、キーが無いときも 404 ではなく
+#   403 になる。どちらもジョブを止め、置く処理には進まない。
+# - paths にこのワークフローを入れていないのは、ワークフローを変えただけで本番に置かれないようにするため。
 #   ワークフローを変えたあとは workflow_dispatch の dry_run で確かめる。
 on:
   push:
@@ -21,7 +28,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "S3 との照合だけを行い、同期しない"
+        description: "S3 との照合だけを行い、置かない"
         type: boolean
         default: true
 
@@ -37,7 +44,7 @@ jobs:
     # Environment のブランチ制限（GitHub の設定）に加えて、コード側でも develop / main 以外では動かさない
     if: github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 15
     environment: ${{ github.ref_name == 'main' && 'production' || 'develop' }}
     permissions:
       contents: read
@@ -46,6 +53,8 @@ jobs:
       AWS_REGION: ap-northeast-1
       ENV_NAME: ${{ github.ref_name == 'main' && 'production' || 'develop' }}
       SOURCE_DIR: website
+      # このリポジトリが持つ S3 のキー（website/ からの相対パス）。ロールの IAM もこの 2 つだけ
+      LEGAL_PAGES: "tos/index.html privacy-policy/index.html"
       BUCKET: ${{ vars.WEBSITE_BUCKET }}
       DISTRIBUTION_ID: ${{ vars.WEBSITE_DISTRIBUTION_ID }}
       # push では入力がないので false
@@ -55,50 +64,76 @@ jobs:
         with:
           persist-credentials: false
 
-      # AWS の認証情報を取る前に、同期するフォルダーと設定を確かめる
-      - name: Check folder and settings
+      # AWS の認証情報を取る前に、置くファイルと設定を確かめる
+      - name: Check files and settings
         run: |
           test -n "$BUCKET" || { echo "::error::Environment 変数 WEBSITE_BUCKET がありません"; exit 1; }
           test -n "$DISTRIBUTION_ID" || { echo "::error::Environment 変数 WEBSITE_DISTRIBUTION_ID がありません"; exit 1; }
-          python3 -m deploy.site_deploy check --source "$SOURCE_DIR" \
-            --required index.html --required site.webmanifest
+          for key in $LEGAL_PAGES; do
+            test -s "$SOURCE_DIR/$key" || { echo "::error::$SOURCE_DIR/$key がありません"; exit 1; }
+          done
 
       - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
-      - name: Plan (before sync)
+      # 照合: 2 つのキーの ETag（マルチパートでなければ本文の MD5）とファイルの MD5 を比べる。
+      # 引数 expect-clean を付けると、1 つでも一致しなければ失敗する。
+      - name: Write the compare script
         run: |
-          aws s3api list-objects-v2 --bucket "$BUCKET" --output json > "$RUNNER_TEMP/listing.json"
-          python3 -m deploy.site_deploy plan --source "$SOURCE_DIR" --listing "$RUNNER_TEMP/listing.json" \
-            --title "同期の前の S3 との照合 (${ENV_NAME}, dry_run=${DRY_RUN})"
+          cat > "$RUNNER_TEMP/compare.sh" <<'SCRIPT'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          title="$1"; mode="${2:-}"
+          {
+            echo "### $title"
+            echo ""
+            echo "| キー | S3 の ETag | ファイルの MD5 | 結果 |"
+            echo "| --- | --- | --- | --- |"
+          } > "$RUNNER_TEMP/compare.md"
+          differ=0
+          for key in $LEGAL_PAGES; do
+            local_md5=$(md5sum "$SOURCE_DIR/$key" | cut -d' ' -f1)
+            if ! etag=$(aws s3api head-object --bucket "$BUCKET" --key "$key" --query ETag --output text); then
+              echo "::error::s3://$BUCKET/$key を読めません。キーが無いか、ロールに読み取りの権限がありません（ai-monban-infra-ops の apply 前など）"
+              exit 1
+            fi
+            etag=${etag//\"/}
+            if [ "$etag" = "$local_md5" ]; then result="一致"; else result="違う"; differ=1; fi
+            echo "| \`$key\` | \`$etag\` | \`$local_md5\` | $result |" >> "$RUNNER_TEMP/compare.md"
+          done
+          cat "$RUNNER_TEMP/compare.md"
+          cat "$RUNNER_TEMP/compare.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$mode" = "expect-clean" ] && [ "$differ" -ne 0 ]; then
+            echo "::error::置いたあとも S3 とファイルが一致しません"
+            exit 1
+          fi
+          SCRIPT
+          chmod +x "$RUNNER_TEMP/compare.sh"
 
-      # site.webmanifest は拡張子から Content-Type を推測させず、次のステップで明示して上げる
-      # （--exclude したファイルは --delete の対象にもならない）
-      - name: Sync
+      # dry-run でも本実行でも、置く前に必ず走らせる（読めなければここで止まり、置く処理に進まない）
+      - name: Compare (before)
+        run: |
+          "$RUNNER_TEMP/compare.sh" "置く前の S3 との照合 (${ENV_NAME}, dry_run=${DRY_RUN})"
+
+      - name: Put the legal pages
         if: env.DRY_RUN != 'true'
         run: |
-          aws s3 sync "$SOURCE_DIR" "s3://${BUCKET}/" --delete --no-progress --exclude "site.webmanifest"
-
-      - name: Upload site.webmanifest
-        if: env.DRY_RUN != 'true'
-        run: |
-          aws s3 cp "$SOURCE_DIR/site.webmanifest" "s3://${BUCKET}/site.webmanifest" \
-            --content-type "application/manifest+json" --no-progress
+          for key in $LEGAL_PAGES; do
+            aws s3 cp "$SOURCE_DIR/$key" "s3://${BUCKET}/${key}" \
+              --content-type "text/html" --no-progress
+          done
 
       - name: Invalidate CloudFront
         if: env.DRY_RUN != 'true'
         run: |
           id=$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" \
-            --paths '/*' --query Invalidation.Id --output text)
+            --paths '/tos*' '/privacy-policy*' --query Invalidation.Id --output text)
           echo "invalidation: $id"
           aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION_ID" --id "$id"
 
-      # site.webmanifest も含めて照合する
-      - name: Plan (after sync)
+      - name: Compare (after)
         if: env.DRY_RUN != 'true'
         run: |
-          aws s3api list-objects-v2 --bucket "$BUCKET" --output json > "$RUNNER_TEMP/listing.json"
-          python3 -m deploy.site_deploy plan --source "$SOURCE_DIR" --listing "$RUNNER_TEMP/listing.json" \
-            --title "同期のあとの S3 との照合 (${ENV_NAME})" --expect-clean
+          "$RUNNER_TEMP/compare.sh" "置いたあとの S3 との照合 (${ENV_NAME})" expect-clean
