@@ -140,6 +140,7 @@ jobs:
       - name: Invalidate CloudFront
         if: env.DRY_RUN != 'true'
         run: |
+          # 消すキャッシュのパスは LEGAL_PAGES と揃える（ページを増やすときはここも直す）
           id=$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" \
             --paths '/tos*' '/privacy-policy*' --query Invalidation.Id --output text)
           echo "invalidation: $id"
