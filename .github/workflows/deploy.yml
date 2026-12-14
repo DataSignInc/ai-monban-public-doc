@@ -78,7 +78,8 @@ jobs:
           done
           # website/ に置くのは規約の 2 ページ（LEGAL_PAGES）だけ（ホームページのそれ以外は別のリポジトリが持つ）
           # website-ci.yml にも同じ確認がある。ページを増やすときは両方を直す
-          extra=$(cd "$SOURCE_DIR" && find . -type f | sed 's|^\./||' | grep -v -x -F -f <(printf '%s\n' $LEGAL_PAGES) || true)
+          # shellcheck disable=SC2086 # $LEGAL_PAGES は空白区切りの一覧なので、わざと分割する
+          extra=$(cd "$SOURCE_DIR" && find . -mindepth 1 ! -type d | sed 's|^\./||' | grep -v -x -F -f <(printf '%s\n' $LEGAL_PAGES) || true)
           if [ -n "$extra" ]; then
             echo "::error::$SOURCE_DIR/ には規約の 2 ページ以外を置かないでください: $(echo "$extra" | tr '\n' ' ')"
             exit 1

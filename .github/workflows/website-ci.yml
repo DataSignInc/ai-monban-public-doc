@@ -30,7 +30,8 @@ jobs:
           for key in $LEGAL_PAGES; do
             test -s "website/$key" || { echo "::error::website/$key がありません"; exit 1; }
           done
-          extra=$(cd website && find . -type f | sed 's|^\./||' | grep -v -x -F -f <(printf '%s\n' $LEGAL_PAGES) || true)
+          # shellcheck disable=SC2086 # $LEGAL_PAGES は空白区切りの一覧なので、わざと分割する
+          extra=$(cd website && find . -mindepth 1 ! -type d | sed 's|^\./||' | grep -v -x -F -f <(printf '%s\n' $LEGAL_PAGES) || true)
           if [ -n "$extra" ]; then
             echo "::error::website/ には規約の 2 ページ以外を置かないでください: $(echo "$extra" | tr '\n' ' ')"
             exit 1
